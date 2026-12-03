@@ -1,0 +1,92 @@
+{
+  "joints": [
+    {
+      "name": "SaddleToChassis",
+      "gap_mm": 0.0,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "CradleToSaddle",
+      "gap_mm": 7.553172887309252e-14,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "MotorToCradle",
+      "gap_mm": 3.57820178806326e-13,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "WheelAxleToChassis",
+      "gap_mm": 1.10990323433763e-13,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "WheelSprocketToAxle",
+      "gap_mm": 1.1457157353758233e-13,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "MotorSprocketToMotor",
+      "gap_mm": 1.1457157353758233e-13,
+      "normal_angle_degrees": 180.0
+    },
+    {
+      "name": "ChainToChassis",
+      "gap_mm": 0.0,
+      "normal_angle_degrees": 180.0
+    }
+  ],
+  "clearances": {
+    "saddle_tubes": {
+      "distance_mm": 0.24999993970474582,
+      "overlap_mm3": 0.0
+    },
+    "cradle_tubes": {
+      "distance_mm": 13.084532461625713,
+      "overlap_mm3": 0.0
+    },
+    "cradle_saddle": {
+      "distance_mm": 1.0302869668521453e-13,
+      "overlap_mm3": 0.0
+    },
+    "motor_saddle": {
+      "distance_mm": 25.000000000002,
+      "overlap_mm3": 0.0
+    },
+    "motor_cradle": {
+      "distance_mm": 0.49999999999249667,
+      "overlap_mm3": 0.0
+    }
+  },
+  "original_round_mounting_holes": 4,
+  "drivetrain": {
+    "motor_teeth": 14,
+    "wheel_teeth": 54,
+    "axle_diameter_mm": 50,
+    "axle_height_above_tube_centers_mm": 80,
+    "axle_fore_aft_mm": -889.9183587976631,
+    "axle_display_length_mm": 300.0
+  },
+  "chain_interference": {
+    "ChassisTubes": {
+      "minimum_distance_mm": 15.545000000000542,
+      "overlap_mm3": 0.0
+    },
+    "ChassisSaddle": {
+      "minimum_distance_mm": 16.14807025898118,
+      "overlap_mm3": 0.0
+    },
+    "MotorCradle": {
+      "minimum_distance_mm": 0.0,
+      "overlap_mm3": 8420.14624622431
+    },
+    "Motor": {
+      "minimum_distance_mm": 2.0450000000000017,
+      "overlap_mm3": 0.0
+    },
+    "WheelAxle": {
+      "minimum_distance_mm": 72.7100556315495,
+      "overlap_mm3": 0.0
+    }
+  }
+}

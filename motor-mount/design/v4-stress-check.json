@@ -1,0 +1,750 @@
+{
+  "design_status": "The one-piece V4 improves stiffness and stress, but it does not pass all static screening cases.",
+  "cad_sha256": "1756571327e7ddf4c5365bfb8282196874c4c66d9ca587b43dcdab4eb9b6b7f1",
+  "inputs": {
+    "motor_clocking_deg": 26,
+    "change_from_v3_deg": -4,
+    "fore_aft_spacing_mm": 220,
+    "nominal_peak_torque_Nm": 73,
+    "plate_material": "AISI 304",
+    "thickness_mm": 12,
+    "inside_bend_radius_mm": 10,
+    "proof_strength_MPa": 210,
+    "approximate_cradle_mass_kg": 5.68
+  },
+  "fit": {
+    "name": "kart_motor_mount_v4",
+    "volume_mm3": 718593.3640382531,
+    "clearance": {
+      "54": {
+        "chain_gap_mm": 4.999999999999988,
+        "socket_gap_mm": 8.712119479464878
+      },
+      "44": {
+        "chain_gap_mm": 6.009741376529291,
+        "socket_gap_mm": 10.376502478983731
+      }
+    },
+    "collisions_mm3": {
+      "MotorReference": 0.0,
+      "ChassisTubes": 0.0,
+      "FinishedChassisSaddle": 0.0,
+      "WheelAxleSolid": 0.0,
+      "BearingDriveCassette": 0.0,
+      "BearingInnerCassette": 0.0,
+      "BearingDriveBearing": 0.0,
+      "BearingInnerBearing": 0.0
+    },
+    "cable_exit_clear": true
+  },
+  "saddle_washer_clearance": [
+    {
+      "x_mm": 61.00000000000114,
+      "y_mm": -644.4078270248957,
+      "cradle_overlap_mm3": 0.0,
+      "motor_gap_mm": 16.729799025390545
+    },
+    {
+      "x_mm": 61.00000000000071,
+      "y_mm": -543.9574362176505,
+      "cradle_overlap_mm3": 0.0,
+      "motor_gap_mm": 23.59247334220865
+    },
+    {
+      "x_mm": -18.999999999999147,
+      "y_mm": -644.4078270248956,
+      "cradle_overlap_mm3": 0.0,
+      "motor_gap_mm": 16.72979902539052
+    },
+    {
+      "x_mm": -18.99999999999889,
+      "y_mm": -543.9574362176504,
+      "cradle_overlap_mm3": 0.0,
+      "motor_gap_mm": 23.592473342208734
+    }
+  ],
+  "saved_model_checks": "One valid solid, all eight motor holes supported, four original saddle hole centers, and original spreadsheet linkage verified. V2 and V3 file hashes verified unchanged.",
+  "angle_study": "26, 28 and 30 degrees supported all eight motor holes. 26 degrees gave the greatest minimum socket clearance of these tested positions. The 32 and 34 degree study candidates lacked support around the upper M8 hole.",
+  "stress": {
+    "method": "Linear elastic tetrahedral model with quadratic displacement, 25339-element and 36995-element meshes. Same idealized base restraints and chain loading assumptions as V2. No bolt preload, saddle contact, material yielding or fatigue model.",
+    "loads": "Drive and reverse shaft torque at 73 Nm with 54T and 44T, exploratory 54T shock at 2\u00d7 drive and reverse torque, and torque distribution sensitivity. Force equilibrium checked.",
+    "note": "Local calculated stresses above proof strength indicate a risk of yielding. They do not predict the actual post-yield stress or fracture load.",
+    "coarse_cases": [
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.0973566990856,
+          -270.4751656444949
+        ],
+        "peak": 243.07060754141168,
+        "away_from_base": 233.60603360003321,
+        "at": [
+          61.209006667044996,
+          -539.7067869229728,
+          46.39746052347956
+        ],
+        "max_displacement": 0.3390193503725835,
+        "drive_bolt_displacement": 0.31732987983965594
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.934827593294,
+          -502.814612958031
+        ],
+        "peak": 256.3645145396365,
+        "away_from_base": 240.79765339421073,
+        "at": [
+          61.209006667044996,
+          -539.7067869229728,
+          46.39746052347956
+        ],
+        "max_displacement": 0.3631555767988724,
+        "drive_bolt_displacement": 0.3396753809322397
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411165
+        ],
+        "peak": 209.98724338414968,
+        "away_from_base": 201.281851483892,
+        "at": [
+          65.24715440037357,
+          -545.636758979303,
+          47.74084107338791
+        ],
+        "max_displacement": 0.30578210567128816,
+        "drive_bolt_displacement": 0.2850454810148597
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.78345956562
+        ],
+        "peak": 220.18082575724893,
+        "away_from_base": 211.34014748129445,
+        "at": [
+          65.24715440037357,
+          -545.636758979303,
+          47.74084107338791
+        ],
+        "max_displacement": 0.3188870185436531,
+        "drive_bolt_displacement": 0.2974517676157243
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.194713398172,
+          -668.4803312889899
+        ],
+        "peak": 487.9311133988443,
+        "away_from_base": 467.426780739156,
+        "at": [
+          61.209006667044996,
+          -539.7067869229728,
+          46.39746052347956
+        ],
+        "max_displacement": 0.6822197513986503,
+        "drive_bolt_displacement": 0.6385020029088185
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -4522.222394387443,
+          -3781.9926234822333
+        ],
+        "peak": 422.52193998406915,
+        "away_from_base": 404.9138128912644,
+        "at": [
+          65.24715440037357,
+          -545.636758979303,
+          47.74084107338791
+        ],
+        "max_displacement": 0.6158430542208863,
+        "drive_bolt_displacement": 0.5740382311203625
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2825.0973566990856,
+          -270.4751656444949
+        ],
+        "peak": 265.37728492282645,
+        "away_from_base": 256.6752389401657,
+        "at": [
+          61.209006667044996,
+          -539.7067869229728,
+          46.39746052347956
+        ],
+        "max_displacement": 0.38006579275227065,
+        "drive_bolt_displacement": 0.35546268035682516
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 188.08436318343553,
+        "away_from_base": 183.94109126822008,
+        "at": [
+          65.24715440037357,
+          -545.636758979303,
+          47.74084107338791
+        ],
+        "max_displacement": 0.265209719757374,
+        "drive_bolt_displacement": 0.24731706198018438
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.0973566990856,
+          -270.4751656444949
+        ],
+        "peak": 113.31501138603834,
+        "away_from_base": 113.31501138603834,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.15740964128625856,
+        "drive_bolt_displacement": 0.1470851007881934
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.934827593294,
+          -502.814612958031
+        ],
+        "peak": 120.19729781516484,
+        "away_from_base": 120.19729781516484,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.17153394512914577,
+        "drive_bolt_displacement": 0.16010243241690944
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411165
+        ],
+        "peak": 98.52293948615063,
+        "away_from_base": 98.52293948615063,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.15431009063729184,
+        "drive_bolt_displacement": 0.14337465258258267
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.78345956562
+        ],
+        "peak": 104.04465286545638,
+        "away_from_base": 104.04465286545638,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.1580678369338624,
+        "drive_bolt_displacement": 0.14697073364590857
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.194713398172,
+          -668.4803312889899
+        ],
+        "peak": 227.6685516261978,
+        "away_from_base": 227.6685516261978,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.3176009477607164,
+        "drive_bolt_displacement": 0.29671653243476626
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -4522.222394387443,
+          -3781.9926234822333
+        ],
+        "peak": 198.0816069472558,
+        "away_from_base": 198.0816069472558,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.3114575875659206,
+        "drive_bolt_displacement": 0.28936347461962575
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2825.0973566990856,
+          -270.4751656444949
+        ],
+        "peak": 123.6738499246687,
+        "away_from_base": 123.6738499246687,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.18173539866332702,
+        "drive_bolt_displacement": 0.16961640461447008
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 88.16026886881006,
+        "away_from_base": 88.16026886881006,
+        "at": [
+          70.34523003248593,
+          -607.0880331517227,
+          47.17118978226462
+        ],
+        "max_displacement": 0.13026655635962797,
+        "drive_bolt_displacement": 0.12107295099858262
+      }
+    ],
+    "finer_cases": [
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.097356699086,
+          -270.47516564449495
+        ],
+        "peak": 297.95176960286125,
+        "away_from_base": 234.54512993918294,
+        "at": [
+          65.53835278256066,
+          -543.7486653277002,
+          47.360555488441896
+        ],
+        "max_displacement": 0.33925332514067763,
+        "drive_bolt_displacement": 0.3177153271688718
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.9348275932944,
+          -502.81461295803103
+        ],
+        "peak": 307.03245716479813,
+        "away_from_base": 241.03689077020897,
+        "at": [
+          65.53835278256066,
+          -543.7486653277002,
+          47.360555488441896
+        ],
+        "max_displacement": 0.36347619268372816,
+        "drive_bolt_displacement": 0.34015006399979053
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 229.08565011425344,
+        "away_from_base": 176.46307332431715,
+        "at": [
+          65.47494720313158,
+          -544.6435951645669,
+          47.60678497266588
+        ],
+        "max_displacement": 0.3065214417034186,
+        "drive_bolt_displacement": 0.2858770793558147
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.78345956562
+        ],
+        "peak": 243.3551111722731,
+        "away_from_base": 185.04615426106807,
+        "at": [
+          65.47494720313158,
+          -544.6435951645669,
+          47.60678497266588
+        ],
+        "max_displacement": 0.31958223458198765,
+        "drive_bolt_displacement": 0.2982507321842338
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.19471339817,
+          -668.4803312889899
+        ],
+        "peak": 596.1400204019172,
+        "away_from_base": 469.080624889882,
+        "at": [
+          65.53835278256066,
+          -543.7486653277002,
+          47.360555488441896
+        ],
+        "max_displacement": 0.6827101158822698,
+        "drive_bolt_displacement": 0.6392949925536417
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -4522.222394387443,
+          -3781.9926234822333
+        ],
+        "peak": 460.29777925413487,
+        "away_from_base": 355.02968699014167,
+        "at": [
+          65.47494720313158,
+          -544.6435951645669,
+          47.60678497266588
+        ],
+        "max_displacement": 0.6173479035064569,
+        "drive_bolt_displacement": 0.5757276772489155
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2825.097356699086,
+          -270.4751656444949
+        ],
+        "peak": 329.47370473784474,
+        "away_from_base": 256.5005646050154,
+        "at": [
+          65.53835278256066,
+          -543.7486653277002,
+          47.360555488441896
+        ],
+        "max_displacement": 0.38032756847898835,
+        "drive_bolt_displacement": 0.35588684051520564
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 203.84322172328305,
+        "away_from_base": 161.62787097318758,
+        "at": [
+          65.47494720313158,
+          -544.6435951645669,
+          47.60678497266588
+        ],
+        "max_displacement": 0.26594629545861787,
+        "drive_bolt_displacement": 0.24813720382524354
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.097356699086,
+          -270.47516564449495
+        ],
+        "peak": 123.73541264217201,
+        "away_from_base": 123.73541264217201,
+        "at": [
+          70.4563089832811,
+          -507.64873761218075,
+          29.461070197377442
+        ],
+        "max_displacement": 0.15803032674416298,
+        "drive_bolt_displacement": 0.14768779435755475
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.9348275932944,
+          -502.81461295803103
+        ],
+        "peak": 126.5717740014891,
+        "away_from_base": 126.5717740014891,
+        "at": [
+          70.4563089832811,
+          -507.64873761218075,
+          29.461070197377442
+        ],
+        "max_displacement": 0.17220451605639747,
+        "drive_bolt_displacement": 0.16074781681269304
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 98.84091172766813,
+        "away_from_base": 98.84091172766813,
+        "at": [
+          70.28264431764148,
+          -612.4805634416329,
+          47.944932765969334
+        ],
+        "max_displacement": 0.15492091210415251,
+        "drive_bolt_displacement": 0.1439333276488989
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.78345956562
+        ],
+        "peak": 104.55307100643431,
+        "away_from_base": 104.55307100643431,
+        "at": [
+          70.28264431764148,
+          -612.4805634416329,
+          47.944932765969334
+        ],
+        "max_displacement": 0.15870069333822093,
+        "drive_bolt_displacement": 0.14755546955555993
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.19471339817,
+          -668.4803312889899
+        ],
+        "peak": 247.31635070245474,
+        "away_from_base": 247.31635070245474,
+        "at": [
+          70.4563089832811,
+          -507.64873761218075,
+          29.461070197377442
+        ],
+        "max_displacement": 0.3188521402975759,
+        "drive_bolt_displacement": 0.29792998554133
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -4522.222394387443,
+          -3781.9926234822333
+        ],
+        "peak": 198.68107382155674,
+        "away_from_base": 198.68107382155674,
+        "at": [
+          70.28264431764148,
+          -612.4805634416329,
+          47.944932765969334
+        ],
+        "max_displacement": 0.3126895047729644,
+        "drive_bolt_displacement": 0.29048936191455527
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2825.097356699086,
+          -270.4751656444949
+        ],
+        "peak": 135.82613357785914,
+        "away_from_base": 135.82613357785914,
+        "at": [
+          70.4563089832811,
+          -507.64873761218075,
+          29.461070197377442
+        ],
+        "max_displacement": 0.18241756417351,
+        "drive_bolt_displacement": 0.17027440156461926
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 1.0,
+        "force": [
+          0.0,
+          -2261.1111971937216,
+          -1827.2313117411168
+        ],
+        "peak": 88.60333094472577,
+        "away_from_base": 88.60333094472577,
+        "at": [
+          70.28264431764148,
+          -612.4805634416329,
+          47.944932765969334
+        ],
+        "max_displacement": 0.13081623960788125,
+        "drive_bolt_displacement": 0.1215807099649754
+      }
+    ]
+  },
+  "fabrication": "12 mm sheet and modeled 10 mm inside radius require confirmation of press-brake tooling, bend allowance and relief development. No production flat pattern released."
+}

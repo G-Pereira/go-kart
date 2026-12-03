@@ -1,0 +1,104 @@
+import FreeCAD as App,FreeCADGui as Gui,Part,sys,json,traceback
+try:
+ root='/home/gpereira/Documents/go-kart/motor-mount/'
+ sys.path.insert(0,root+'design')
+ import kart_bearing_support as bearing
+ import kart_drive_variants as drive
+ import JointObject
+ d=next(x for x in App.listDocuments().values() if x.FileName==root+'kart-motor-mount.FCStd')
+ if d.getObject('BearingSupportDimensions'):raise RuntimeError('Bearing support reference model already exists')
+ d.saveCopy(root+'kart-motor-mount-before-bearing-supports.FCStd')
+ p=d.addObject('App::FeaturePython','BearingSupportDimensions')
+ p.Label='Bearing support dimensions — measured envelopes, not production drawings'
+ for name,value,group,description in [
+  ('CassetteOuterDiameter',120,'User estimates','Black cassette outside diameter, approximately measured'),
+  ('SilverAssemblyDiameter',105,'User estimates','Visible silver bearing assembly OD; actual insert designation unconfirmed'),
+  ('HolderOpeningDiameter',80,'User estimates','Estimated black holder opening: 50 mm axle plus 15 mm each side'),
+  ('CassetteThickness',32,'User relationships','Cassette width equals the modeled chassis tube diameter'),
+  ('FaceLipThickness',4,'Unmeasured details','Placeholder retaining-face thickness; not a CRG manufacturing dimension'),
+  ('HangerOuterDiameter',120,'Unmeasured details','Conservative welded-hanger silhouette based on the photo; outline not measured'),
+  ('HangerOpeningDiameter',80,'User estimates','Estimated shaft opening in welded hanger'),
+  ('HangerPlateThickness',4,'Unmeasured details','Placeholder welded plate thickness; not measured')]:
+  p.addProperty('App::PropertyLength',name,group,description);setattr(p,name,value)
+ p.setExpression('CassetteThickness','DesignParameters.TubeDiameter')
+ p.setEditorMode('CassetteThickness',1)
+ p.addProperty('App::PropertyDistance','TangencyOffset','Placement','Zero places the shared cassette/hanger face on the outer tangent plane of the corresponding modeled tube')
+ p.TangencyOffset=0
+ p.addProperty('App::PropertyString','ModelStatus','Reference')
+ p.ModelStatus='PROVISIONAL clearance envelopes: 120 mm black cassette, 105 mm silver assembly, estimated 80 mm opening. Exact bearing insert and mounting-bolt pattern remain unidentified.'
+ p.addProperty('App::PropertyString','UnmeasuredDimensions','Reference')
+ p.UnmeasuredDimensions='Face lip, hanger plate thickness and hanger outline. Silver axial envelope is bounded by the provisional cassette pocket, not a bearing catalogue width.'
+ p.addProperty('App::PropertyString','CatalogueReference','Reference')
+ p.CatalogueReference='CRG catalogue lists AFN.01356 (50/80) and AFN.00157 (50/90); neither establishes a 105 mm bearing insert. https://kartcrg.com/wp-content/uploads/2020/02/Cat_ITA2_20.pdf#page=41'
+ p.addProperty('App::PropertyString','TubeReference','Reference')
+ p.TubeReference='Existing CAD tubes retained. Current modeled diameter is 32 mm; cassette thickness follows this CAD input.'
+ p.ViewObject.Visibility=False
+ supports=d.addObject('App::Part','BearingSupports')
+ supports.Label='Wheel axle bearing supports — provisional photo-based reference'
+ d.Assembly.addObject(supports)
+ frame=d.addObject('Part::Feature','BearingSupportFixedFrame')
+ frame.Shape=Part.Vertex(App.Vector());supports.addObject(frame)
+ frame.ViewObject.Visibility=False;frame.ViewObject.ShowInTree=False
+ made=[]
+ for suffix,side in [('Drive','Drive side'),('Inner','Inner side')]:
+  group=d.addObject('App::Part','BearingSupport'+suffix)
+  group.Label=side+' support — select and press Space to show/hide'
+  supports.addObject(group)
+  for kind,label,color in [('Hanger','Black welded hanger — approximate silhouette',(0.13,0.15,0.17)),('Cassette','Black cassette — approx. Ø120, width equals tube',(0.22,0.25,0.28)),('Bearing','Silver bearing assembly — approx. Ø105 envelope',(0.77,0.79,0.81))]:
+   o=d.addObject('Part::FeaturePython','Bearing'+suffix+kind)
+   o.Label=label;o.ViewObject.Proxy=0
+   for name,target in [('Dimensions',p),('DriveSettings',d.DriveSourceSettings),('Tubes',d.ChassisTubes)]:
+    o.addProperty('App::PropertyLinkGlobal',name,'Inputs');setattr(o,name,target)
+   o.addProperty('App::PropertyString','Kind','Inputs');o.Kind=kind;o.setEditorMode('Kind',2)
+   o.addProperty('App::PropertyString','Side','Inputs');o.Side=side;o.setEditorMode('Side',1)
+   o.addProperty('App::PropertyDistance','TangentFaceX','Placement');o.setEditorMode('TangentFaceX',1)
+   o.addProperty('App::PropertyVector','AxleCenter','Placement');o.setEditorMode('AxleCenter',1)
+   bearing.BearingSupportFeature(o)
+   group.addObject(o)
+   o.ViewObject.ShapeColor=color;o.ViewObject.LineColor=(0.06,0.07,0.08)
+   o.ViewObject.Visibility=True
+   if kind=='Hanger':
+    o.ViewObject.Visibility=False;o.ViewObject.ShowInTree=False
+   else:made.append(o)
+ d.recompute()
+ joint=d.Joints.newObject('App::FeaturePython','BearingSupportsToChassis')
+ JointObject.Joint(joint,0)
+ JointObject.ViewProviderJoint(joint.ViewObject)
+ if not hasattr(joint.ViewObject.Proxy,'switch_JCS1'):joint.ViewObject.Proxy.attach(joint.ViewObject)
+ joint.Label='Fixed — bearing support datums to chassis'
+ joint.Reference1=(d.Chassis,['ChassisFixedFrame.','ChassisFixedFrame.'])
+ joint.Reference2=(supports,[frame.Name+'.',frame.Name+'.'])
+ joint.Detach1=joint.Detach2=True
+ joint.Placement1=App.Placement()
+ joint.Placement2=App.Placement(App.Vector(),App.Rotation(App.Vector(1,0,0),180))
+ joint.ViewObject.Visibility=False
+ for t in [54,44]:
+  checks=d.getObject('Clearance'+str(t))
+  for target in made:
+   # Bearing/cassette engagement is intentional. Check each support piece
+   # against the chain envelope, including the uncertain hanger silhouette.
+   name='Overlap'+str(t)+target.Name
+   marker=d.addObject('Part::FeaturePython',name)
+   marker.Label='Chain / '+target.Label+' ('+target.Side+')'
+   marker.ViewObject.Proxy=0
+   for prop,obj in [('Settings',d.DriveSourceSettings),('Chain',d.getObject('ChainEnvelope'+str(t))),('CheckedPart',target)]:
+    marker.addProperty('App::PropertyLinkGlobal',prop,'Inputs');setattr(marker,prop,obj)
+   marker.addProperty('App::PropertyString','Kind','Inputs');marker.Kind='Interference'
+   marker.addProperty('App::PropertyVolume','OverlapVolume','Clearance')
+   marker.addProperty('App::PropertyLength','MinimumClearance','Clearance')
+   drive.DriveFeature(marker);checks.addObject(marker)
+   marker.ViewObject.ShapeColor=(1.0,0.06,0.02);marker.ViewObject.LineColor=(0.55,0.0,0.0)
+   marker.ViewObject.Visibility=True
+ d.recompute();d.Assembly.solve();d.recompute()
+ for o in made:
+  assert o.Shape.isValid() and len(o.Shape.Solids)==1,(o.Name,o.getStatusString())
+  if 'Flat Lines' in o.ViewObject.listDisplayModes():o.ViewObject.DisplayMode='Flat Lines'
+ errors=[(o.Name,o.getStatusString()) for o in d.Objects if 'Invalid' in o.State]
+ assert not errors,errors
+ App.setActiveDocument(d.Name)
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(p)
+ Gui.updateGui()
+ d.save()
+ with open('/tmp/kart-bearing-result.json','w') as f:json.dump({'doc':d.Name,'cassette_width':p.CassetteThickness.Value,'cassette_od':p.CassetteOuterDiameter.Value,'silver_od':p.SilverAssemblyDiameter.Value,'opening':p.HolderOpeningDiameter.Value,'tangent_faces':{o.Name:o.TangentFaceX.Value for o in made},'errors':errors},f,indent=2)
+except Exception:
+ with open('/tmp/kart-bearing-result.json','w') as f:json.dump({'error':traceback.format_exc()},f)

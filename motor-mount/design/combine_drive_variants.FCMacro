@@ -1,0 +1,141 @@
+import FreeCAD as App, FreeCADGui as Gui, Part, sys, json, traceback
+try:
+ root='/home/gpereira/Documents/go-kart/motor-mount/'
+ sys.path.insert(0,root+'design')
+ import kart_drive_variants as drive
+ source=next(d for d in App.listDocuments().values() if d.FileName==root+'QS165-50H_aberto.FCStd')
+ doc=next(d for d in App.listDocuments().values() if d.FileName==root+'kart-motor-mount.FCStd')
+ if doc.getObject('DriveSourceSettings'):
+  raise RuntimeError('This document already has linked drivetrain variants')
+ source.saveCopy(root+'source-before-linked-variants.FCStd')
+ doc.saveCopy(root+'kart-motor-mount-before-linked-variants.FCStd')
+ source.save()
+ sheet=source.getObject('Spreadsheet')
+ settings=doc.addObject('App::FeaturePython','DriveSourceSettings')
+ settings.Label='Drivetrain inputs — linked to original Spreadsheet'
+ settings.addProperty('App::PropertyXLink','SourceSpreadsheet','Source')
+ settings.SourceSpreadsheet=sheet
+ settings.addProperty('App::PropertyVector','MotorCenter','Geometry')
+ settings.MotorCenter=App.Vector(88.895,-585.2903752319393,159.70224182472467)
+ settings.setEditorMode('MotorCenter',1)
+ expressions=[('AxleSpacing','App::PropertyLength',source.Name+'#Spreadsheet.D'),
+  ('ChainPitch','App::PropertyLength',source.Name+'#Spreadsheet.p'),
+  ('SprocketThickness','App::PropertyLength',source.Name+'#Spreadsheet.sprocket_width'),
+  ('AxialEnvelopeWidth','App::PropertyLength',source.Name+'#Spreadsheet.Cw + '+source.Name+'#Spreadsheet.CCl'),
+  ('RadialEnvelopeWidth','App::PropertyLength',source.Name+'#Spreadsheet.Ch + '+source.Name+'#Spreadsheet.CCa'),
+  ('MotorTeeth','App::PropertyInteger',source.Name+'#Spreadsheet.z1'),
+  ('RollerDiameter','App::PropertyLength',source.Name+'#Sprocket.RollerDiameter'),
+  ('AxleHeight','App::PropertyLength','DesignParameters.WheelAxleHeight'),
+  ('AxleDiameter','App::PropertyLength','DesignParameters.WheelAxleDiameter')]
+ for name,typeid,expr in expressions:
+  settings.addProperty(typeid,name,'Linked inputs')
+  settings.setExpression(name,expr)
+  settings.setEditorMode(name,1)
+ settings.addProperty('App::PropertyString','UpdateInstructions','Source')
+ settings.UpdateInstructions='Edit original QS165-50H_aberto Spreadsheet.D (fore-aft distance), then recompute. Both variants refresh automatically.'
+ doc.recompute()
+ motor_sprocket_shape=doc.MotorSprocketSolid.Shape.copy()
+ for name in ['WheelSprocketToAxle','ChainToChassis']:
+  if doc.getObject(name):doc.removeObject(name)
+ for group_name in ['InterferenceChecks','WheelSprocket','ChainReference']:
+  group=doc.getObject(group_name)
+  if group:
+   for obj in list(group.Group):doc.removeObject(obj.Name)
+   doc.removeObject(group.Name)
+ doc.MotorSprocket.Label='Motor sprocket source (used by both variants)'
+ doc.MotorSprocket.ViewObject.Visibility=False
+ doc.MotorSprocket.ViewObject.ShowInTree=False
+ doc.WheelAxleSolid.setExpression('Placement.Base.y','DriveSourceSettings.MotorCenter.y * 1 mm - DriveSourceSettings.AxleSpacing')
+ def frame(parent,name):
+  obj=doc.addObject('Part::Feature',name)
+  obj.Label='Fixed assembly datum'
+  obj.Shape=Part.Vertex(App.Vector())
+  parent.addObject(obj)
+  obj.ViewObject.Visibility=False
+  obj.ViewObject.ShowInTree=False
+  return obj
+ chassis_frame=frame(doc.Chassis,'ChassisFixedFrame')
+ axle_frame=frame(doc.WheelAxle,'AxleFixedFrame')
+ flip=App.Placement(App.Vector(),App.Rotation(App.Vector(1,0,0),180))
+ def lock(joint,first,first_frame,second,second_frame):
+  joint.Reference1=(first,[first_frame.Name+'.',first_frame.Name+'.'])
+  joint.Reference2=(second,[second_frame.Name+'.',second_frame.Name+'.'])
+  joint.Detach1=joint.Detach2=True
+  joint.Placement1=App.Placement()
+  joint.Placement2=flip
+ lock(doc.WheelAxleToChassis,doc.Chassis,chassis_frame,doc.WheelAxle,axle_frame)
+ import JointObject
+ def driven(parent,name,label,kind,teeth):
+  obj=doc.addObject('Part::FeaturePython',name)
+  obj.Label=label
+  obj.ViewObject.Proxy=0
+  obj.addProperty('App::PropertyString','Kind','Driver')
+  obj.Kind=kind
+  obj.setEditorMode('Kind',2)
+  obj.addProperty('App::PropertyLinkGlobal','Settings','Driver')
+  obj.Settings=settings
+  obj.addProperty('App::PropertyInteger','Teeth','Dimensions')
+  obj.Teeth=teeth
+  obj.setEditorMode('Teeth',1)
+  parent.addObject(obj)
+  return obj
+ for teeth in [54,44]:
+  suffix=str(teeth)
+  group=doc.addObject('App::Part','Drive'+suffix+'T')
+  group.Label=suffix+'T drivetrain — select and press Space to show/hide'
+  doc.Assembly.addObject(group)
+  datum=frame(group,'DriveFrame'+suffix)
+  sprocket=driven(group,'WheelSprocket'+suffix,'Wheel sprocket — '+suffix+' teeth, Ø50 mm bore','WheelSprocket',teeth)
+  drive.DriveFeature(sprocket)
+  chain=driven(group,'ChainEnvelope'+suffix,'Chain envelope — 14T / '+suffix+'T','Chain',teeth)
+  drive.DriveFeature(chain)
+  small=doc.addObject('Part::Feature','MotorSprocket'+suffix)
+  small.Label='Motor sprocket — 14 teeth'
+  small.Shape=motor_sprocket_shape.copy()
+  group.addObject(small)
+  checks=doc.addObject('App::DocumentObjectGroup','Clearance'+suffix)
+  checks.Label='Clearance highlights — '+suffix+'T'
+  group.addObject(checks)
+  for short,target in [('Tubes',doc.ChassisTubes),('Saddle',doc.FinishedChassisSaddle),('Cradle',doc.MotorCradleSolid),('Motor',doc.MotorReference),('Axle',doc.WheelAxleSolid)]:
+   marker=driven(checks,'Overlap'+suffix+short,'Chain / '+target.Label,'Interference',teeth)
+   marker.addProperty('App::PropertyLinkGlobal','Chain','Clearance');marker.Chain=chain
+   marker.addProperty('App::PropertyLinkGlobal','CheckedPart','Clearance');marker.CheckedPart=target
+   marker.addProperty('App::PropertyVolume','OverlapVolume','Clearance')
+   marker.addProperty('App::PropertyLength','MinimumClearance','Clearance')
+   drive.DriveFeature(marker)
+   marker.ViewObject.ShapeColor=(1.0,0.06,0.02)
+   marker.ViewObject.LineColor=(0.55,0.0,0.0)
+   marker.ViewObject.Visibility=True
+  joint=doc.Joints.newObject('App::FeaturePython','Drive'+suffix+'ToAxle')
+  JointObject.Joint(joint,0)
+  JointObject.ViewProviderJoint(joint.ViewObject)
+  if not hasattr(joint.ViewObject.Proxy,'switch_JCS1'):joint.ViewObject.Proxy.attach(joint.ViewObject)
+  joint.Label='Fixed — '+suffix+'T drivetrain to wheel axle'
+  lock(joint,doc.WheelAxle,axle_frame,group,datum)
+  joint.ViewObject.Visibility=False
+  doc.recompute()
+  for obj in [sprocket,small]:
+   obj.ViewObject.ShapeColor=(0.65,0.68,0.72)
+   obj.ViewObject.LineColor=(0.12,0.14,0.16)
+   
+   if 'Flat Lines' in obj.ViewObject.listDisplayModes():obj.ViewObject.DisplayMode='Flat Lines'
+  chain.ViewObject.ShapeColor=(0.35,0.44,0.5)
+  chain.ViewObject.LineColor=(0.12,0.14,0.16)
+  chain.ViewObject.Transparency=65
+  
+  if 'Flat Lines' in chain.ViewObject.listDisplayModes():chain.ViewObject.DisplayMode='Flat Lines'
+  group.ViewObject.Visibility=(teeth==54)
+ settings.ViewObject.Visibility=False
+ doc.DesignParameters.SourceDesign='QS165-50H_aberto.FCStd: live Spreadsheet.D and drivetrain dimensions; motor and mount geometry retained.'
+ doc.recompute()
+ doc.Assembly.solve()
+ doc.recompute()
+ App.setActiveDocument(doc.Name)
+ doc.Label='Kart motor mount — 54T and 44T drivetrain options'
+ Gui.updateGui()
+ errors=[(o.Name,o.getStatusString()) for o in doc.Objects if 'Invalid' in o.State]
+ assert not errors,errors
+ doc.save()
+ with open('/tmp/kart-combined-result.json','w') as f:json.dump({'doc':doc.Name,'source':source.Name,'spacing':settings.AxleSpacing.Value,'axle_y':doc.WheelAxleSolid.Placement.Base.y,'groups':[doc.Drive54T.Name,doc.Drive44T.Name],'errors':errors},f,indent=2)
+except Exception:
+ with open('/tmp/kart-combined-result.json','w') as f:json.dump({'error':traceback.format_exc()},f)

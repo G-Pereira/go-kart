@@ -1,0 +1,32 @@
+[
+  {
+    "angle_degrees": 0,
+    "unsupported_holes": 0,
+    "status": "All 8 motor holes fit within the existing plates.",
+    "motor_cradle_overlap_mm3": 0.0
+  },
+  {
+    "angle_degrees": 30,
+    "unsupported_holes": 4,
+    "status": "4 of 8 holes lack full plate support: drive side: \u00d89.0 mm hole 1, drive side: \u00d86.6 mm hole 3, opposite side: \u00d89.0 mm hole 5, opposite side: \u00d86.6 mm hole 8",
+    "motor_cradle_overlap_mm3": 0.0
+  },
+  {
+    "angle_degrees": 90,
+    "unsupported_holes": 4,
+    "status": "4 of 8 holes lack full plate support: drive side: \u00d89.0 mm hole 1, drive side: \u00d86.6 mm hole 3, opposite side: \u00d89.0 mm hole 5, opposite side: \u00d86.6 mm hole 8",
+    "motor_cradle_overlap_mm3": 0.0
+  },
+  {
+    "angle_degrees": -30,
+    "unsupported_holes": 2,
+    "status": "2 of 8 holes lack full plate support: drive side: \u00d86.6 mm hole 4, opposite side: \u00d86.6 mm hole 7",
+    "motor_cradle_overlap_mm3": 0.0
+  },
+  {
+    "angle_degrees": 0,
+    "unsupported_holes": 0,
+    "status": "All 8 motor holes fit within the existing plates.",
+    "motor_cradle_overlap_mm3": 0.0
+  }
+]

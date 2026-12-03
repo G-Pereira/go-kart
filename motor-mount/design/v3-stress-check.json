@@ -1,0 +1,202 @@
+{
+  "status": "Review candidate. Static screening does not support fabrication.",
+  "inputs": {
+    "motor_torque_Nm": 73,
+    "plate_material": "AISI 304",
+    "thickness_mm": 5,
+    "proof_strength_MPa": 210,
+    "motor_angle_deg": 30,
+    "sprocket_spacing_fore_aft_mm": 220
+  },
+  "fit_checks": {
+    "bolt_envelope_motor_clearance_mm": 0.49999999999943157,
+    "cradle_brace_common_mm3": 0.0,
+    "modeled_cable_exit_clear": true,
+    "motor_brace_clearance_mm": 2.461091098024487,
+    "54": {
+      "brace_gap_mm": 8.045000000000002,
+      "cradle_gap_mm": 4.999999999999988
+    },
+    "44": {
+      "brace_gap_mm": 8.044999999999987,
+      "cradle_gap_mm": 5.888106496429923
+    }
+  },
+  "stress_analysis": {
+    "method": "Linear elastic tetrahedral FEA with quadratic displacement, 24,787 elements in the screened V3 combination.",
+    "assumptions": "Same drive, reverse and exploratory shock loads as V2. The brace and cradle were fully bonded in the V3 screen and the two new web holes were not modeled in the cradle. The model overestimates connection rigidity. It does not resolve bolt preload, slip, bearing, fatigue or possible permanent deformation.",
+    "v3_cases": [
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.097356699085,
+          -270.47516564449677
+        ],
+        "peak": 500.04090475644244,
+        "away_from_base": 500.04090475644244,
+        "at": [
+          70.60976111660436,
+          -618.9244595639324,
+          54.64564860598451
+        ],
+        "max_displacement": 0.6096006274504793,
+        "drive_bolt_displacement": 0.5647777465010089
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.9348275932944,
+          -502.8146129580329
+        ],
+        "peak": 527.2853292095641,
+        "away_from_base": 527.2853292095641,
+        "at": [
+          70.60976111660436,
+          -618.9244595639324,
+          54.64564860598451
+        ],
+        "max_displacement": 0.6617325986876339,
+        "drive_bolt_displacement": 0.6123174560790904
+      },
+      {
+        "support": "bolts",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.7834595656177
+        ],
+        "peak": 439.8737453638467,
+        "away_from_base": 439.8737453638467,
+        "at": [
+          70.60976111660436,
+          -618.9244595639324,
+          54.64564860598451
+        ],
+        "max_displacement": 0.6132785156901329,
+        "drive_bolt_displacement": 0.5656958122954836
+      },
+      {
+        "support": "bolts",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.194713398171,
+          -668.4803312889936
+        ],
+        "peak": 1003.7145017838264,
+        "away_from_base": 1003.7145017838264,
+        "at": [
+          70.60976111660436,
+          -618.9244595639324,
+          54.64564860598451
+        ],
+        "max_displacement": 1.2290410618981416,
+        "drive_bolt_displacement": 1.138457842534806
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2825.097356699085,
+          -270.47516564449677
+        ],
+        "peak": 180.92019534006926,
+        "away_from_base": 180.92019534006926,
+        "at": [
+          75.23588403437813,
+          -613.1787601067647,
+          48.0113466816232
+        ],
+        "max_displacement": 0.311492632913791,
+        "drive_bolt_displacement": 0.285267704016231
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": 1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2910.9348275932944,
+          -502.8146129580329
+        ],
+        "peak": 191.30915952910067,
+        "away_from_base": 191.30915952910067,
+        "at": [
+          75.23588403437813,
+          -613.1787601067647,
+          48.0113466816232
+        ],
+        "max_displacement": 0.34691824236726687,
+        "drive_bolt_displacement": 0.31713218508609525
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 44,
+        "sign": -1,
+        "shock": 1,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -2475.844329198846,
+          -1703.7834595656177
+        ],
+        "peak": 202.9001009426476,
+        "away_from_base": 202.9001009426476,
+        "at": [
+          84.9945540756488,
+          -549.5038778126948,
+          208.28723025449662
+        ],
+        "max_displacement": 0.34229138790493846,
+        "drive_bolt_displacement": 0.3110375994200407
+      },
+      {
+        "support": "rigid_seat",
+        "teeth": 54,
+        "sign": 1,
+        "shock": 2,
+        "torque_fraction": 0.5,
+        "force": [
+          0.0,
+          -5650.194713398171,
+          -668.4803312889936
+        ],
+        "peak": 363.29483386552477,
+        "away_from_base": 363.29483386552477,
+        "at": [
+          75.23588403437813,
+          -613.1787601067647,
+          48.0113466816232
+        ],
+        "max_displacement": 0.6304519101092003,
+        "drive_bolt_displacement": 0.5772099685963126
+      }
+    ],
+    "radius_only_result": "The unbraced 34 mm sweep removed too much bend length and increased motor-hole deflection from about 1.74 to 2.66 mm at peak 44T drive load under the bolt-region restraint.",
+    "comparison": "For the 44T drive case with bolt-region restraint, the bonded V3 idealization reduced drive-side motor-hole deflection from 1.74 mm to 0.61 mm and peak von Mises stress from 1517 MPa to 527 MPa. Raw elastic peaks above proof strength are screening indicators, not post-yield stress predictions."
+  },
+  "fit_limits": "The screened web fastener envelope assumes a 5 mm projection from the inner brace face, with 0.5 mm clearance to the motor. Confirm actual head, assembly access and tolerances before specifying hardware."
+}

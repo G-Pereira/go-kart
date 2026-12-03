@@ -1,0 +1,123 @@
+import FreeCAD as App,FreeCADGui as Gui,Part,sys,math,json,traceback
+try:
+ root='/home/gpereira/Documents/go-kart/motor-mount/'
+ sys.path.insert(0,root+'design')
+ import kart_motor_layout as layout
+ import kart_drive_variants as drive
+ d=next(x for x in App.listDocuments().values() if x.FileName==root+'kart-motor-mount.FCStd')
+ if d.getObject('MotorClocking'):raise RuntimeError('Motor clocking control already exists')
+ d.saveCopy(root+'kart-motor-mount-before-motor-clocking.FCStd')
+ cradle=d.MotorCradleSolid
+ original=cradle.Shape.copy()
+ definitions=[]
+ for face in original.Faces:
+  c=face.Surface
+  if isinstance(c,Part.Cylinder) and abs(c.Axis.x)>.999 and abs(face.ParameterRange[1]-face.ParameterRange[0]-2*math.pi)<1e-6:
+   b=face.BoundBox
+   definitions.append({'radius':c.Radius,'xmin':b.XMin,'xmax':b.XMax,'y':c.Center.y,'z':c.Center.z})
+ assert len(definitions)==8,definitions
+ fills=[Part.makeCylinder(h['radius'],h['xmax']-h['xmin'],App.Vector(h['xmin'],h['y'],h['z']),App.Vector(1,0,0)) for h in definitions]
+ blank_shape=original.multiFuse(fills).removeSplitter()
+ assert blank_shape.isValid() and len(blank_shape.Solids)==1
+ clock=d.addObject('App::FeaturePython','MotorClocking')
+ clock.Label='Motor angle — edit Angle to rotate motor and bolt pattern'
+ clock.addProperty('App::PropertyAngle','Angle','Motor placement','Clock motor housing around its output shaft; 0 deg restores the original orientation')
+ clock.Angle=0
+ clock.addProperty('App::PropertyVector','Center','Motor placement','Fixed output shaft axis passes through this point along X')
+ clock.Center=d.DriveSourceSettings.MotorCenter
+ clock.setEditorMode('Center',1)
+ clock.addProperty('App::PropertyAngle','OriginalMotorAngle','Reference')
+ rotation=d.MotorReference.Placement.Rotation
+ clock.OriginalMotorAngle=math.degrees(rotation.Angle)*(1 if rotation.Axis.x>0 else -1)
+ clock.setEditorMode('OriginalMotorAngle',2)
+ clock.addProperty('App::PropertyString','Instructions','Motor placement')
+ clock.Instructions='Edit Angle and recompute. The motor and its eight fixing holes rotate about the fixed output shaft. The plate outline and chassis-fixing holes stay put. Red hole markers indicate positions outside the existing plates.'
+ clock.ViewObject.Visibility=False
+ blank=d.addObject('Part::Feature','MotorCradleBlank')
+ blank.Label='Cradle blank — original motor holes filled'
+ blank.Shape=blank_shape
+ d.MotorCradle.addObject(blank)
+ pattern=d.addObject('Part::FeaturePython','MotorHolePattern')
+ pattern.Label='Motor holes — rotating Ø9 and Ø6.6 mm pattern'
+ pattern.ViewObject.Proxy=0
+ pattern.addProperty('App::PropertyLinkGlobal','Clocking','Inputs');pattern.Clocking=clock
+ pattern.addProperty('App::PropertyLinkGlobal','Blank','Inputs');pattern.Blank=blank
+ pattern.addProperty('App::PropertyString','Definitions','Reference');pattern.Definitions=json.dumps(definitions)
+ pattern.setEditorMode('Definitions',2)
+ for name,typeid in [('GuideShape','Part::PropertyPartShape'),('UnsupportedShape','Part::PropertyPartShape'),('CoverageFractions','App::PropertyFloatList'),('HoleCenters','App::PropertyVectorList'),('UnsupportedCount','App::PropertyInteger'),('Status','App::PropertyString')]:
+  pattern.addProperty(typeid,name,'Hole fit')
+  pattern.setEditorMode(name,2 if 'Shape' in name else 1)
+ layout.MotorHolePattern(pattern)
+ d.MotorCradle.addObject(pattern)
+ result=d.addObject('Part::Cut','MotorCradleRotatingHoles')
+ result.Label='Motor cradle — fixing holes follow motor angle'
+ result.Base,result.Tool=blank,pattern
+ result.Refine=True
+ d.MotorCradle.addObject(result)
+ # Keep mounting joints on fixed design datums. Housing clocking is an
+ # internal design parameter, independent of the rigid component poses.
+ def frame(parent,name):
+  obj=d.getObject(name) or d.addObject('Part::Feature',name)
+  obj.Shape=Part.Vertex(App.Vector())
+  parent.addObject(obj)
+  obj.ViewObject.Visibility=False;obj.ViewObject.ShowInTree=False
+  return obj
+ mf=frame(d.Motor,'MotorFixedFrame')
+ cf=frame(d.MotorCradle,'CradleFixedFrame')
+ sf=frame(d.MotorSprocket,'MotorSprocketFixedFrame')
+ flip=App.Placement(App.Vector(),App.Rotation(App.Vector(1,0,0),180))
+ def lock(joint,a,fa,b,fb):
+  joint.Reference1=(a,[fa.Name+'.',fa.Name+'.'])
+  joint.Reference2=(b,[fb.Name+'.',fb.Name+'.'])
+  joint.Detach1=joint.Detach2=True
+  joint.Placement1=App.Placement();joint.Placement2=flip
+ lock(d.MotorToCradle,d.MotorCradle,cf,d.Motor,mf)
+ lock(d.MotorSprocketToMotor,d.Motor,mf,d.MotorSprocket,sf)
+ d.MotorReference.setExpression('Placement.Rotation.Axis','vector(1, 0, 0)')
+ d.MotorReference.setExpression('Placement.Rotation.Angle','MotorClocking.Angle + MotorClocking.OriginalMotorAngle')
+ for teeth in [54,44]:d.getObject('Overlap'+str(teeth)+'Cradle').CheckedPart=result
+ helpers=d.addObject('App::DocumentObjectGroup','MotorLayoutHelpers')
+ helpers.Label='Motor layout — hole guides and collision highlights'
+ for name,label,unsupported in [('MotorHoleGuides','Motor bolt centers — optional orange guides',False),('UnsupportedMotorHoles','RED — holes outside existing plate material',True)]:
+  obj=d.addObject('Part::FeaturePython',name)
+  obj.Label=label;obj.ViewObject.Proxy=0
+  obj.addProperty('App::PropertyLinkGlobal','Pattern','Inputs');obj.Pattern=pattern
+  obj.addProperty('App::PropertyBool','OnlyUnsupported','Inputs');obj.OnlyUnsupported=unsupported
+  layout.HoleGuides(obj)
+  helpers.addObject(obj)
+  obj.ViewObject.ShapeColor=(1.0,0.12,0.02) if unsupported else (1.0,0.58,0.05)
+  obj.ViewObject.LineColor=(0.8,0.0,0.0) if unsupported else (0.8,0.35,0.0)
+  obj.ViewObject.LineWidth=3.0
+  obj.ViewObject.Visibility=unsupported
+ motor_collision=d.addObject('Part::FeaturePython','MotorVsCradle')
+ motor_collision.Label='RED — motor body / cradle interference'
+ motor_collision.ViewObject.Proxy=0
+ for name,target in [('Settings',d.DriveSourceSettings),('Chain',d.MotorReference),('CheckedPart',result)]:
+  motor_collision.addProperty('App::PropertyLinkGlobal',name,'Inputs');setattr(motor_collision,name,target)
+ motor_collision.addProperty('App::PropertyString','Kind','Inputs');motor_collision.Kind='Interference'
+ motor_collision.addProperty('App::PropertyVolume','OverlapVolume','Clearance')
+ motor_collision.addProperty('App::PropertyLength','MinimumClearance','Clearance')
+ drive.DriveFeature(motor_collision)
+ helpers.addObject(motor_collision)
+ motor_collision.ViewObject.ShapeColor=(1.0,0.05,0.02)
+ motor_collision.ViewObject.LineColor=(0.8,0.0,0.0)
+ d.recompute();d.Assembly.solve();d.recompute()
+ assert abs(result.Shape.Volume-original.Volume)<1e-4
+ assert result.Shape.isValid()
+ errors=[(o.Name,o.getStatusString()) for o in d.Objects if 'Invalid' in o.State]
+ assert not errors,errors
+ for obj in [cradle,blank,pattern]:obj.ViewObject.Visibility=False
+ cradle.Label='Original cradle — reference before motor clocking'
+ result.ViewObject.ShapeColor=(0.68,0.72,0.77)
+ result.ViewObject.LineColor=(0.12,0.14,0.16)
+ result.ViewObject.DisplayMode='Flat Lines'
+ result.ViewObject.Visibility=True
+ helpers.ViewObject.Visibility=True
+ motor_collision.ViewObject.Visibility=True
+ App.setActiveDocument(d.Name)
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(clock)
+ Gui.updateGui()
+ d.save()
+ with open('/tmp/kart-clocking-result.json','w') as f:json.dump({'doc':d.Name,'angle':clock.Angle.Value,'holes':len(definitions),'unsupported':pattern.UnsupportedCount,'status':pattern.Status,'errors':errors},f,indent=2)
+except Exception:
+ with open('/tmp/kart-clocking-result.json','w') as f:json.dump({'error':traceback.format_exc()},f)
