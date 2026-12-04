@@ -102,9 +102,15 @@ class ThickCradle:
                     station-radius+radius/math.sqrt(2))
             wire = Part.Wire([Part.makeLine(a,b),Part.makeLine(b,c),Part.makeLine(c,d),
                               Part.Arc(d,mid,e).toShape(),Part.makeLine(e,a)])
-            relief = Part.Face(wire).extrude(N*(inside+stock+11))
+            relief_face = Part.Face(wire)
+            relief = relief_face.extrude(N*(inside+stock+11))
             bends[0] = bends[0].cut(relief)
             drive = drive.cut(relief)
+            # Continue the bend relief into the straight web with a taper.
+            # This removes the pointed lip above the bend tangent.
+            if getattr(obj, 'TrimReliefTip', False):
+                relief_face.translate(N*(inside+stock))
+                drive = drive.cut(relief_face.extrude(N*24-U*12))
             if bends[0].common(tool).Volume>1e-4:
                 raise ValueError('Bend relief intersects chain clearance')
         result = base.multiFuse(bends+[drive,opposite],1e-6).removeSplitter()

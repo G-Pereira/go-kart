@@ -1,0 +1,2 @@
+# FreeCAD recovery files remain local. Assembly revisions live in Git.
+*.FCBak
