@@ -82,6 +82,52 @@ def simple_upper_web(profile, face_x, extrusion, center):
     return lower.fuse(tab,1e-6).removeSplitter()
 
 
+def simple_opposite_lower_web(profile, face_x, extrusion, center, start, bend_top):
+    """Blend the low edge into the motor opening using one tangent line."""
+    split = 145
+    handoff_y = center.y + 55
+    radius = 48
+    foot = yz(face_x, start, bend_top)
+    heel = foot + N*12
+    offset = heel-App.Vector(face_x,center.y,center.z)
+    tangent_angle = math.atan2(offset.z,offset.y)+math.acos(radius/offset.Length)
+    split_angle = math.asin((split-center.z)/radius)
+
+    def arc_point(angle):
+        return App.Vector(face_x,center.y+radius*math.cos(angle),center.z+radius*math.sin(angle))
+
+    tangent = arc_point(tangent_angle)
+    join = arc_point(split_angle)
+    handoff = App.Vector(face_x,handoff_y,split)
+    base = App.Vector(face_x,handoff_y,(bend_top-N.y*handoff_y)/N.z)
+    wire = Part.Wire([
+        Part.makeLine(foot,heel),
+        Part.makeLine(heel,tangent),
+        Part.Arc(tangent,arc_point((tangent_angle+split_angle)/2),join).toShape(),
+        Part.makeLine(join,handoff),
+        Part.makeLine(handoff,base),
+        Part.makeLine(base,foot),
+    ])
+    replacement = Part.Face(wire).extrude(X*extrusion)
+    corner = next(edge for edge in replacement.Edges
+                  if edge.BoundBox.XLength>abs(extrusion)-1e-5
+                  and abs(edge.CenterOfMass.z-heel.z)<1e-5 and abs(edge.CenterOfMass.y-heel.y)<1e-5)
+    replacement = replacement.makeFillet(6,[corner])
+    old_edge = Part.makeBox(400,handoff_y+1500,split+500,App.Vector(-200,-1500,-500))
+    return profile.cut(old_edge).fuse(replacement,1e-6).removeSplitter()
+
+
+def round_drive_relief_tip(web, bend_top, thickness):
+    """Round the exposed tip where the chain opening meets the lower taper."""
+    edges = [edge for edge in web.Edges
+             if edge.BoundBox.XLength>thickness-1e-5
+             and 2 < N.dot(edge.CenterOfMass)-bend_top < 20]
+    if not edges:
+        return web
+    tip = min(edges,key=lambda edge:U.dot(edge.CenterOfMass))
+    return web.makeFillet(4,[tip])
+
+
 class ThickCradle:
     def __init__(self, feature):
         feature.Proxy = self
@@ -124,6 +170,9 @@ class ThickCradle:
         if getattr(obj, 'SimplifyUpperProfile', False):
             drive = simple_upper_web(drive,80,stock,obj.Settings.MotorCenter)
             opposite = simple_upper_web(opposite,-51,-stock,obj.Settings.MotorCenter)
+        smooth_lower = getattr(obj, 'SimplifyLowerProfile', False)
+        if smooth_lower:
+            opposite = simple_opposite_lower_web(opposite,-51,-stock,obj.Settings.MotorCenter,start,bend_top)
         # Swept relief cuts through the whole bend. Terminate it beyond the
         # chain sweep so a through cut, rather than a partial-depth pocket, suffices.
         interference = bends[0].common(tool)
@@ -144,12 +193,13 @@ class ThickCradle:
             relief_face = Part.Face(wire)
             relief = relief_face.extrude(N*(inside+stock+11))
             bends[0] = bends[0].cut(relief)
-            drive = drive.cut(relief)
-            # Continue the bend relief into the straight web with a taper.
-            # This removes the pointed lip above the bend tangent.
-            if getattr(obj, 'TrimReliefTip', False):
+            if not smooth_lower:
+                drive = drive.cut(relief)
+            if smooth_lower or getattr(obj, 'TrimReliefTip', False):
                 relief_face.translate(N*(inside+stock))
                 drive = drive.cut(relief_face.extrude(N*24-U*12))
+            if smooth_lower:
+                drive = round_drive_relief_tip(drive,bend_top,stock)
             if bends[0].common(tool).Volume>1e-4:
                 raise ValueError('Bend relief intersects chain clearance')
         result = base.multiFuse(bends+[drive,opposite],1e-6).removeSplitter()
