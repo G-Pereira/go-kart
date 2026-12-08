@@ -46,6 +46,42 @@ def thick_hole_definitions(definitions, thickness):
     return json.dumps(holes)
 
 
+def simple_upper_web(profile, face_x, extrusion, center):
+    """Replace the intersecting bolt pads with a continuous laser-cut tab."""
+    split = 200
+    thickness = abs(extrusion)
+
+    def point(y, z):
+        return App.Vector(face_x, y, z)
+
+    def circle(radius, angle):
+        return point(center.y+radius*math.cos(angle), center.z+radius*math.sin(angle))
+
+    outer_angle = math.asin((split-center.z)/100)
+    inner_angle = math.asin((split-center.z)/48)
+    stop_angle = math.radians(110)
+    outer_start = circle(100, outer_angle)
+    outer_end = circle(100, stop_angle)
+    inner_start = circle(48, inner_angle)
+    inner_top = circle(48, math.pi/2)
+    tip_y = center.y-65
+    tip_top = point(tip_y, outer_end.z+(tip_y-outer_end.y)*math.tan(math.pi/2+stop_angle))
+    tip_bottom = point(tip_y, inner_top.z)
+    wire = Part.Wire([
+        Part.Arc(outer_start, circle(100, (outer_angle+stop_angle)/2), outer_end).toShape(),
+        Part.makeLine(outer_end,tip_top), Part.makeLine(tip_top,tip_bottom),
+        Part.makeLine(tip_bottom,inner_top),
+        Part.Arc(inner_top, circle(48, (math.pi/2+inner_angle)/2), inner_start).toShape(),
+        Part.makeLine(inner_start,outer_start),
+    ])
+    tab = Part.Face(wire).extrude(X*extrusion)
+    edges = [edge for edge in tab.Edges
+             if edge.BoundBox.XLength>thickness-1e-5 and abs(edge.CenterOfMass.y-tip_y)<1e-5]
+    tab = tab.makeFillet(6,edges)
+    lower = profile.common(Part.makeBox(400,2000,split+500,App.Vector(-200,-1500,-500)))
+    return lower.fuse(tab,1e-6).removeSplitter()
+
+
 class ThickCradle:
     def __init__(self, feature):
         feature.Proxy = self
@@ -85,6 +121,9 @@ class ThickCradle:
 
         drive = web(web_source.DrivePlateBlank,80,stock)
         opposite = web(web_source.OppositePlateBlank,-51,-stock)
+        if getattr(obj, 'SimplifyUpperProfile', False):
+            drive = simple_upper_web(drive,80,stock,obj.Settings.MotorCenter)
+            opposite = simple_upper_web(opposite,-51,-stock,obj.Settings.MotorCenter)
         # Swept relief cuts through the whole bend. Terminate it beyond the
         # chain sweep so a through cut, rather than a partial-depth pocket, suffices.
         interference = bends[0].common(tool)
