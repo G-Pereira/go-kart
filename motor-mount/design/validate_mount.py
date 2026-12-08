@@ -1,5 +1,5 @@
 import sys
-sys.path[:0]=['/usr/lib/freecad/lib','/usr/lib/freecad/Mod/Assembly','/usr/lib/freecad/Mod/PartDesign','/home/gpereira/Documents/go-kart/motor-mount/design']
+sys.path[:0]=['/usr/lib/freecad/lib','/usr/lib/freecad/Mod/Assembly','/usr/lib/freecad/Mod/PartDesign']
 import FreeCAD as A,Part
 from pathlib import Path
 import kart_bearing_support, kart_drive_variants, kart_motor_layout

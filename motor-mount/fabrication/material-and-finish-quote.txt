@@ -1,0 +1,28 @@
+Kart motor mount — material and finish quote brief
+Status: quote and design review. The mount and the magnesium joint still need structural validation.
+
+Cradle
+Quote a one-piece cradle laser cut and press-brake formed from 12 mm SSAB Domex 355MC, EN 10149-2 S355MC, with material certificate. The modeled inside bend radius is 10 mm. Confirm die setup, required bend relief and hole distortion before developing the production blank. A proposed equivalent must have documented yield and bend properties at 12 mm. SSAB lists 355 MPa minimum yield and a minimum 90-degree inside radius of 0.5 times thickness for this product at 12 mm.
+
+Exterior coating
+Deburr and break exposed sharp cut edges. Use the coating manufacturer's steel preparation and cure schedule for a zinc-rich epoxy powder primer and a compatible outdoor UV-resistant polyester powder topcoat. AkzoNobel Interpon Redox PZ with a compatible exterior Interpon topcoat is an example. Protect cut edges and hole walls and allow for film thickness at close fits. Apply this finish to the steel cradle separately from the magnesium saddle and motor.
+
+Clamped interfaces
+Have the coater and joint designer specify a thin, durable corrosion barrier for the steel-to-magnesium contact face, bolt seats and load-bearing contact areas. Preserve the saddle's factory protection. Keep the thick decorative topcoat off critical bearing faces unless retained preload has been verified with that coating. Any isolation layer, washer or sleeve must be compatible with the saddle and capable of carrying the specified clamp load without excessive creep. Do not mask the steel-to-magnesium face back to bare steel. The exterior zinc-rich primer and topcoat do not by themselves qualify the magnesium joint.
+
+Motor hardware
+The QS drawing calls out M6 and M8 motor mounting threads. Use QS hardware, or coated alloy-steel replacements matching the original strength class and head geometry. For quoting, ask for a non-electrolytic zinc-flake system (ISO 10683) with a friction-controlled topcoat, such as a suitable GEOMET system for aluminum contact if the motor housing is aluminum. Verify each bolt's pitch, usable thread depth, installed engagement, shaft clearance and OEM tightening requirement with the 12 mm grip. Use the torque for the specified coating and joint condition.
+
+Magnesium saddle hardware
+Use the saddle maker's fastener and washer system if specified. If the holes are bare tapped magnesium, a fastener system explicitly approved for that magnesium alloy and thread is required. Generic zinc flake, stainless steel, and uncoated steel are not defaults for direct magnesium contact. If the holes are steel inserts or through-bolts, class 8.8 zinc-flake-coated alloy steel is a quote option where compatible with the specified joint. Confirm the exposed head, washer and shank interfaces with the magnesium. Establish preload from saddle thread or insert capacity, contact pressure and coating friction. Do not use a generic steel-joint torque chart.
+
+Why this grade is a candidate
+The finer 73 Nm V4 bolt-region simulation reached 307 MPa with 44T, and the 54T 2x shock sensitivity case reached 596 MPa. The model predates the bottom-lip trim and idealizes the saddle restraint. Comparing the old results to 355 MPa is only a material screen. The project QS specification gives maximum torque as greater than 73 Nm. Confirm actual controller-limited peak torque and saddle joint data before release. S500MC could provide higher yield, but the tested 12 mm inside radius needed for that grade encroached on the modeled 18 mm drive-side washer seats. A harder grade is not a drop-in solution for the existing saddle joint.
+
+References
+SSAB Domex 355MC: https://www.ssab.com/en/brands-and-products/ssab-domex/product-offer/355mc
+SSAB Domex 500MC: https://www.ssab.com/en/brands-and-products/ssab-domex/product-offer/500mc
+AkzoNobel Interpon Redox PZ: https://powdercoatings.brand.akzonobel.com/asset/201818a1-3c1f-4c45-b91e-ca1fde1b2349/EU-TDS-Interpon-Redox-PZ-ALZ66F.pdf
+NOF GEOMET 321: https://www.nofmetalcoatings.com/north-america/coating/product-list/product-page/?n=geomet-321
+Hydro Magnesium, coated fastener compatibility: https://saemobilus.sae.org/papers/galvanic-compatibility-coated-steel-fasteners-magnesium-950429
+Project references: ../analysis/v4-stress-check.json and ../references/QSD165D-50 10000W Mid-Mounted Motor Product Specification.pdf, pages 2–3.
