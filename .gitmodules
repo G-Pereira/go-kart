@@ -4,3 +4,6 @@
 [submodule "greenmobi-drive"]
 	path = greenmobi-drive
 	url = https://github.com/G-Pereira/greenmobi-drive
+[submodule "greenmobi-headunit"]
+	path = greenmobi-headunit
+	url = git@github.com:G-Pereira/greenmobi-headunit.git
