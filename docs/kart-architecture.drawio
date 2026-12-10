@@ -1,138 +1,431 @@
 <mxfile host="app.diagrams.net" compressed="false">
-  <diagram id="kart-architecture" name="GreenMobi electric kart architecture">
-    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1260" pageHeight="715" background="#ffffff" tooltips="1" connect="1" arrows="1" fold="1" math="0" shadow="0">
+  <diagram id="kart-features" name="Kart features">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1240" pageHeight="754" background="#f6f8f6" tooltips="1" connect="1" arrows="1" fold="1" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="GreenMobi electric kart architecture" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#172d44;" vertex="1" parent="1">
-          <mxGeometry x="34" y="16" width="1192" height="42" as="geometry" />
+        <mxCell id="heading" value="GreenMobi electric kart" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=38;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="31" width="760" height="51" as="geometry" />
         </mxCell>
-        <mxCell id="kart" value="Kart · CRG KT4 chassis" style="rounded=1;arcSize=4;html=0;align=left;verticalAlign=top;spacingLeft=15;spacingTop=7;container=1;collapsible=0;recursiveResize=0;fillColor=#f5f8fc;strokeColor=#ced9e4;fontFamily=Arial;fontStyle=1;fontSize=16;fontColor=#172d44;" vertex="1" parent="1">
-          <mxGeometry x="30" y="78" width="1200" height="463" as="geometry" />
+        <mxCell id="subtitle" value="Planned features" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="89" width="500" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="external" value="Off-kart interfaces" style="rounded=1;arcSize=4;html=0;align=left;verticalAlign=top;spacingLeft=15;spacingTop=7;container=1;collapsible=0;recursiveResize=0;fillColor=#f5f8fc;strokeColor=#ced9e4;fontFamily=Arial;fontStyle=1;fontSize=16;fontColor=#172d44;" vertex="1" parent="1">
-          <mxGeometry x="524" y="577" width="706" height="114" as="geometry" />
+        <mxCell id="kart-field" value="" style="ellipse;html=0;fillColor=#eaf1ec;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="140" width="480" height="553" as="geometry" />
         </mxCell>
-        <mxCell id="battery" value="&lt;b&gt;Traction battery&lt;/b&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#fdf4e6;strokeColor=#d2ad71;fontColor=#8a5515;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="34" y="60" width="210" height="65" as="geometry" />
+        <mxCell id="kart-field-inner" value="" style="ellipse;html=0;fillColor=none;strokeColor=#d7e5dc;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="410" y="171" width="420" height="492" as="geometry" />
         </mxCell>
-        <mxCell id="bms" value="&lt;b&gt;Battery management&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;greenmobi-bms&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#fdf4e6;strokeColor=#d2ad71;fontColor=#8a5515;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="34" y="223" width="210" height="64" as="geometry" />
+        <mxCell id="kart" value="" style="group;html=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="394" y="124" width="449" height="558" as="geometry" />
         </mxCell>
-        <mxCell id="vesc" value="&lt;b&gt;VESC drivetrain controller&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;greenmobi-drive&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#eaf6f3;strokeColor=#87b9ae;fontColor=#24695f;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="336" y="60" width="208" height="65" as="geometry" />
+        <mxCell id="ground-shadow" value="" style="ellipse;html=0;fillColor=#d7e5dc;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="57" y="531" width="340" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="motor" value="&lt;b&gt;QS165-50H motor&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;Chassis-mounted cradle&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#ffffff;strokeColor=#b8c5d3;fontColor=#425b74;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="650" y="60" width="208" height="65" as="geometry" />
+        <mxCell id="front-left" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#172327;strokeColor=#111d20;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="55" y="80" width="64" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="axle" value="&lt;b&gt;Rear axle and sprocket&lt;/b&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#ffffff;strokeColor=#b8c5d3;fontColor=#425b74;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="961" y="60" width="205" height="65" as="geometry" />
+        <mxCell id="front-left-sidewall" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;fillColor=#303e42;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="63" y="87" width="48" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="24v" value="&lt;b&gt;DC/DC converter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;24 V headunit supply&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#fdf4e6;strokeColor=#d2ad71;fontColor=#8a5515;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="34" y="360" width="210" height="55" as="geometry" />
+        <mxCell id="front-left-tread-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="65" y="96" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="hmi" value="&lt;b&gt;Steering-wheel headunit&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;Orange Pi CM5 · Android target&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;7-inch DSI touch display&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#edf3fc;strokeColor=#97b5d8;fontColor=#224c79;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="610" y="198" width="288" height="92" as="geometry" />
+        <mxCell id="front-left-tread-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="65" y="111" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="gnss_ant" value="&lt;b&gt;GNSS antenna&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;Chassis-mounted&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#eaf6f3;strokeColor=#87b9ae;fontColor=#24695f;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="1001" y="217" width="165" height="54" as="geometry" />
+        <mxCell id="front-left-tread-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="65" y="126" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="shared_ant" value="&lt;b&gt;Shared 2.4 GHz antenna&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;Wi-Fi and Bluetooth&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#f2eefd;strokeColor=#aca1d2;fontColor=#5e478d;spacing=3;" vertex="1" parent="kart">
-          <mxGeometry x="642" y="359" width="224" height="57" as="geometry" />
+        <mxCell id="front-left-tread-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="65" y="141" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="pits" value="&lt;b&gt;Pit network&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;BPI-R3 Mini and sector antenna&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#f2eefd;strokeColor=#aca1d2;fontColor=#5e478d;spacing=3;" vertex="1" parent="external">
-          <mxGeometry x="29" y="51" width="268" height="47" as="geometry" />
+        <mxCell id="front-left-tread-4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="65" y="156" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="headset" value="&lt;b&gt;Driver headset&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#465d72&quot;&gt;Bluetooth voice and microphone&lt;/font&gt;" style="rounded=1;arcSize=15;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fillColor=#f2eefd;strokeColor=#aca1d2;fontColor=#5e478d;spacing=3;" vertex="1" parent="external">
-          <mxGeometry x="389" y="51" width="276" height="47" as="geometry" />
+        <mxCell id="front-left-hub" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#a7b9b3;strokeColor=#354b46;strokeWidth=1.4;" vertex="1" parent="kart">
+          <mxGeometry x="78" y="111" width="18" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="edge-0" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#8a5515;strokeWidth=1.6;exitX=1;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="battery" target="vesc">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="front-right" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#172327;strokeColor=#111d20;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="333" y="80" width="64" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="edge-1" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#8a5515;strokeWidth=1.6;exitX=1;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="vesc" target="motor">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="front-right-sidewall" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;fillColor=#303e42;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="341" y="87" width="48" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="edge-2" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#425b74;strokeWidth=1.6;exitX=1;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="motor" target="axle">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="front-right-tread-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="343" y="96" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="edge-3" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#8a5515;strokeWidth=1.6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="battery" target="bms">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="front-right-tread-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="343" y="111" width="44" height="2" as="geometry" />
         </mxCell>
-        <mxCell id="edge-4" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#24695f;strokeWidth=1.6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="vesc" target="hmi">
+        <mxCell id="front-right-tread-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="343" y="126" width="44" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="front-right-tread-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="343" y="141" width="44" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="front-right-tread-4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="343" y="156" width="44" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="front-right-hub" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#a7b9b3;strokeColor=#354b46;strokeWidth=1.4;" vertex="1" parent="kart">
+          <mxGeometry x="356" y="111" width="18" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#172327;strokeColor=#111d20;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="29" y="397" width="84" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-sidewall" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;fillColor=#303e42;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="37" y="404" width="68" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="413" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="428" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="443" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="458" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="473" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-5" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="488" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-6" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="503" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-tread-7" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="39" y="518" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-left-hub" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#a7b9b3;strokeColor=#354b46;strokeWidth=1.4;" vertex="1" parent="kart">
+          <mxGeometry x="62" y="445.5" width="18" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#172327;strokeColor=#111d20;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="339" y="397" width="84" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-sidewall" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;fillColor=#303e42;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="347" y="404" width="68" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="413" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="428" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="443" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="458" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="473" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-5" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="488" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-6" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="503" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-tread-7" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#536065;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="349" y="518" width="64" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-right-hub" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#a7b9b3;strokeColor=#354b46;strokeWidth=1.4;" vertex="1" parent="kart">
+          <mxGeometry x="372" y="445.5" width="18" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-axle" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#637d72;strokeColor=#143b34;strokeWidth=1.5;" vertex="1" parent="kart">
+          <mxGeometry x="101" y="484" width="250" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-bumper" value="" style="shape=stencil(fZLdDsIgDIWfhksTV6bO6znfg7nqiPuTsR/fXkhZFJZ5x+n5yGkpjKd9KTpksG9EjYxfGIBCoXb5UHeojDLWRHU4AemSdLwnKfoOb5pqo1BS5BWS02vVPnGShXZXZFOiktq6PGM8vbcKH6odmoJ0JyxpT3U72q5muueS3p5icCW2ks0Pe/ZYiAL4NYjCwhH50YI7zRPSM7ghY+eDP/RGOEDixa/wIB4O/H8+HLnfwGqgoIFlSRtvZQ7fR6b9BHa4E1OiP8KzDw==);html=0;fillColor=none;strokeColor=#143b34;strokeWidth=9;" vertex="1" parent="kart">
+          <mxGeometry x="90" y="504" width="272" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="left-frame" value="" style="shape=stencil(hZHBDoIwDIafZkcTtmYqZ8T3mFJkETayDdC3l6UEHQe89Wu/Nss/BoVvVI9MZEZ1yODChGixDofaRRZinkzUlpKwIYQciJXv8R6oOSqn1a1dFn1w9omTrsKyo02DToc4hZJBUVuHD2cHUxH3Kpqx6uwYH/WivYzuvYn4iZCJK8mtNj+y5Imd7csykfPjrs1Tm8t8/3hi/zsO50Rf8131ufgGRNluxts85xZ9L5Qf);html=0;fillColor=none;strokeColor=#143b34;strokeWidth=10;" vertex="1" parent="kart">
+          <mxGeometry x="105" y="107" width="55" height="393" as="geometry" />
+        </mxCell>
+        <mxCell id="right-frame" value="" style="shape=stencil(hZFNEoMgDIVPw7IzSko7rq29B60oTBWciFpvX5nYH1zYXd7LlwAPBnmvZacYT6xsFYML4xxNrf2hwmBwvrQm8oUgqUlCBqRl36m7J3OUaOStWQd7j+6hJlP6dcZYrdD40IWCQV45VDW6wZakOxnIULVuDLd6xkfPJNMzScavRDfG/tDHCE522SRis9P+4phORbaLixj/t/39qnmT7wdfim9AlO2mvc1zseh/oXgB);html=0;fillColor=none;strokeColor=#143b34;strokeWidth=10;" vertex="1" parent="kart">
+          <mxGeometry x="292" y="107" width="55" height="393" as="geometry" />
+        </mxCell>
+        <mxCell id="left-sidepod" value="" style="shape=stencil(lZLdbsMgDIWfhstKCaT5ue7a96DFadBoSIH+vX1B9rYEaZl2x/H5zMHCTOz8ICdgvBjlBZj4YJwb6MPGawWTVVFG74FGW6McUHLRopZ+glPA4l06LY8G0PHB2U94aBWoR48DOB2SK/ZM7Hrr4OzsbVSoJ5nIdLrYe3rWE/uaDi98oSxQMX5A2OhxBlfNAi7rjL7epEp0SXNsCSct6PYnp/6KfNJ1tZq+zcL/SC+W4WVXL9OTmKdH4j/Df3/SL3gjlni5jn+tAOFtTp+M9TAvxMPPn/baGFyJDMnXIJZwL8X+DQ==);html=0;fillColor=#349778;strokeColor=#143b34;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="84" y="190" width="86" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="right-sidepod" value="" style="shape=stencil(lZLdjsIgEIWfhkuTwhis166+B8poiVi6gH9vL2SoWhLd7N2cOR8cfobBKnRqQCaaXp2QwQ8TwptDF2fBaBycTjqZV3JaSbIjKaAlrcKAu0jNi/JGbS2SE6J3R7waHcsa03foTcwurBms9s7jwbtzr0kPKpO5OrlLPteN1i1ovzuphhQTG2Kt6d9YWE5gLiv696x0pjn5khe8aCi730SJFsUvWs6/pre8Sv8jfnzUMZ4v5TR/zBvzE/Gf6z9/6QPOYYrz73gzodsa3lkX8L2Ritef7o21NBIVUo9BatFgwvoB);html=0;fillColor=#349778;strokeColor=#143b34;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="282" y="190" width="86" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="left-sidepod-stripe" value="" style="shape=stencil(fZLdksIgDIWfhktnSqLVe9d9D1ZSyyyWLuDPvr1lEv+YsXecnC8nDEHhNvVmJAXNYI6k8EsBeOryIjlLY7CLlKMrPkzIhf1ly7JnqdeiTRppn7l4NtGZHy+NU0j4pYuzWXrc0FN0ubi4U7jtQqRDDKfBsh5NIcvpGM7ldlfuww0H/rNsWCn4ZvjvZGyBNdughRatpfsKolF80Uus8rwbXoY3b7P1Ss/Sj/DqlT7gUOHtehbH1Rvezt/8vrF7OFT03odEr4Xp8FxB57yvzHpfU4n/Ee5u);html=0;fillColor=#80d6ad;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="111" y="220" width="46" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="right-sidepod-stripe" value="" style="shape=stencil(fZLLEsIgDEW/hqUzJWh17+M/sKDNiKUCWv17yyS+mLE7TnJygVKh1rHVvRVQdfpshdoIgIDHNs0iGtt7M4spYBZgdAYS5jVhSyiXzDr2tklUvOmAeu94cAzxJzugSTyDXWsDptxVW6HWBx/sMfhrZ4h7nc28OvtbPt6d5laU9yCqiATsyL1ctcmupDYs2GaWPH0HYqW4zzxXRZ7D7mvv17V5c7mQk/o7vfhKf3Qo9Ho5qUv5o9fTR69+s6GQG+ej/S6Mi88LHNC5olk+11ii/0htnw==);html=0;fillColor=#80d6ad;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="295" y="220" width="46" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="front-bumper" value="" style="shape=stencil(lZLRbsMgDEW/hsdJBJN07137H7RxFlQCKSFt9/cLMtUKlZD2xrEvtq9lBvtlVDMywa2akMEXE2LwzoaP0zrN6DfccndKgODEI3HXEqplxnOg2E15rU4GKbME7y54131IX7Qd0esQs3BgsB+cx2/vVtsTzyoq42tytzjWg/6lxj9EUhIycSTxdVV9FDdp0KRO+OSHSPyslrhp6+Vkm9fjeblPmZcrhzPavjgR0OVe6r3Frt4c+D/NQLOrbwfK9bxtOzcEPDfUlQPk8kbW1WfjFnwNbI+/qxi0MXRUhaQ8pC1Elw2HXw==);html=0;fillColor=#349778;strokeColor=#143b34;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="66" y="12" width="320" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="front-bumper-highlight" value="" style="shape=stencil(hZLbDsIgDIafhksTKZnOaw/vga4bRAaTMQ9vL7N4GCZ6QdK//coPBSbWvZIdMphb2SITGwZQe2fDbD+0HfqZ0o0ycYVYiNSFECjnpFXSBUnZd3gIlDtLr+XeIFX64N0RL7oKqUVbhV4/thVbJta189h4N9iKdCdHcoxadx4PeKW+ZHwjxUuSDHYEnwZZjTBPB1slnE+6r0BykdpvSUO2m9H2wxo4TMxzOvcu+E/z1xCf7l+XyeyXxdS++In/gQ/G9fiZiMF75rU2JivmDxRT9HfE9g4=);html=0;fillColor=#b9e8d1;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="86" y="26" width="280" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="floor-pan" value="" style="shape=stencil(hVPLEsIgDPwajs60SVv17OM/0FLLiFBpff29ZUJVqNpbdrOQJQkMV23NG8Eg0fwkGK4ZQKWMsbOG6z7uEzdi03lBuCaMORDmbSP2HZFXbiXfKUGZtrPmKG6y7PwZqWthZeeyuGG4qowVB2suuiTccKd00clcnak7nctSuvBBMCHEYEtiJfWHOMX8r/p84aVTp15eoJd7IvP4DoNguM8Ty8X/+kOjfH1YZBMO5lnoAKGILOQYWng1/4cHwMDCWB5ZgAkDSVh+/KSoBeG8Rg2LGzAxgdf44ftE98q04pPog/cqVVIp2sRIEm9fT9FnwM0T);html=0;fillColor=#45695c;strokeColor=#143b34;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="138" y="124" width="176" height="352" as="geometry" />
+        </mxCell>
+        <mxCell id="nose" value="" style="shape=stencil(fVJBEsIgDHwNdwjakbPWf2CLlpFChWrt7wWDo8XRW3bZZBcC4dvQyUERoFb2ivAdAbAuRAIiNyHBGEXcZQwVYhkG1YxI3qTX8mByZxi9O6tJt2Pu0bZTXo/plNeEb4/Oq5N3V9siHmRSpqp3t5Tnjn2A8+bsvEFIYI/iy1W2SczwfJ2DzRnn3HcoLjLDj3lG2w9zRsXCvhL/7cVqaS9E4U9L/9dL/gqw9P+WFwHYughQLQMU9l/3acxz928iFu/NHLUxuNhCUi4zUviteP0A);html=0;fillColor=#80d6ad;strokeColor=#143b34;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="170" y="32" width="110" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="nose-inlay" value="" style="shape=stencil(fVFLDoIwED1NlybSGtQ14j1GGKSxtNjyvb1tBhWIspv3mT8TiSuhRsb3Gipk4sI418bhTmoFowde6Yk+7AmWBE9nguBqzBriOrASbgpJcY01D+xl3kwpUpdoZRNUkTKRFMbi3ZpW54RrCM4QVaYLMw2UNzUeCcWEGL+S99lCHrwRyR93tEge+HKLkf+upqSedRbxovUx2nSvBn1f6F/t7dKZ8m+YEz74HqiQSq3E9TU9Rb8V6Qs=);html=0;fillColor=#e2f5e9;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="206" y="47" width="40" height="89" as="geometry" />
+        </mxCell>
+        <mxCell id="dash-mount" value="" style="shape=stencil(fVHLDoMgEPwajk0UamLPtv2PrWAhRbGAr78vdDVVE3vbmZ3d2QdhhZPQCkKTBmpB2JVQysHJU226xgcQMgPSaZIglojPOUJwrSg9cj1YBQ8tMOO8NS8xKO7nEtVIYdW3LbsRVlTGiqcNThxxC1EZo9r0cagR62bjaR4kQ0joHcXvDngUp5jPFnm6qR7pbo+JHvTTqlmZX/KN+7L2gZr+F5faOLEmQvDbulJa49F2kv2hAoV/Y7cP);html=0;fillColor=#143b34;strokeColor=#132d29;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="176" y="135" width="100" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="steering-wheel" value="" style="ellipse;html=0;fillColor=#28463d;strokeColor=#0f2521;strokeWidth=4;" vertex="1" parent="kart">
+          <mxGeometry x="191" y="158" width="70" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="steering-wheel-center" value="" style="ellipse;html=0;fillColor=#547567;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="202" y="167" width="48" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="steering-display" value="" style="rounded=1;absoluteArcSize=1;arcSize=7;html=0;fillColor=#a4f0c7;strokeColor=#132d29;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="194" y="168" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="steering-display-trace" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#308c69;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="207" y="184" width="38" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="steering-display-header" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#2c7d60;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="207" y="177" width="17" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="seat" value="" style="shape=stencil(hVPRdoMgDP0a3oV0bX3uuv+glU7OqDjQVv9+ukRa0uP2JDcJ996QKOAQa90aoYpGX42Ad6FUNLqbPlPsjgG5KRDXiJV8Q6xja84dBm86WH1yBjOxC/7L3G3V0R3b1CbYX144CjhcfDCfwfdNhbjVc+V8uvrb7GcgLYWEI1kBhEJ9YPV3r6u5WmJ+R05HwgQHRdflnvJqhe/cB5SXSwFjBGCUaptTbgkPsDBIKqBAKZmms81Tx+m1U8vl3z0/LiyBvWQei13uMU1wxcPS5LhWziz8Z6AQ7NV5S7l8mam/vNfLjDa5fJpAaj+XTyMEtmOwthTOR/McmA6Phb1Y53DfWQnf8SmEfxscfwA=);html=0;fillColor=#203934;strokeColor=#152b26;strokeWidth=3;" vertex="1" parent="kart">
+          <mxGeometry x="156" y="217" width="140" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-cushion" value="" style="shape=stencil(jVNBcsMgDHwNx86AiGv3nKb/oDapmRJwASfx72tGuI2Vcdobq5W1Wklmch97NWgG3KmTZvKVAUSt0lM7xt54N8OZuyAhOCDuC653iFUcdJsweFbBqHerkYkp+E99MV0q3xjX62BSZuWByf3RB/0R/Og6xIPKmfl18ufc17VoNVhwKlAgZPCG2V+j6nK2QL4q/FQwR3gFhE1pfIL/lWvqdbnd87reC6nXSFLPGndrZhnk4kbCY33BiR9R1cQREEfLbjZaWCYybaXTDv7Q50T+ztFafr3Nu3FR8erx+H+OY2udrfVR3wbmx++lHY21eKgkhR7nHMLfRR6+AQ==);html=0;fillColor=#405e53;strokeColor=#607d6f;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="175" y="237" width="102" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="seat-accent" value="" style="shape=stencil(lVHbEoIgEP0aHptRGGt6NvuPDddkQjDA29+nrU5qvfTGuew5sDCR+hJqZDwyUCETF8a5RwgHkBJNGNEodcQfOcGSII8Igq9RBuJacApuGknxwdkHdioP84gyJTr1ThUZE2lhHd6dbUxOuIbJOZ0q206X6mlubho2iPEreZ8N5JM3JlnEs3vGZ4I9375i4L/TtDKr5uS0qY7j/7qX9KU82XZ/xUltPa6J8fBZSqG03on7DY4UfajIXg==);html=0;fillColor=#779488;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="195" y="388" width="62" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-pack" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=0;fillColor=#aed2c1;strokeColor=#143b34;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="115" y="274" width="41" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-cell-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#618879;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="122" y="286" width="27" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-cell-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#618879;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="122" y="304" width="27" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-cell-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#618879;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="122" y="322" width="27" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-cell-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#618879;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="122" y="340" width="27" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-terminal" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#143b34;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="128" y="269" width="16" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="antenna" value="" style="rounded=1;absoluteArcSize=1;arcSize=7;html=0;fillColor=#253f36;strokeColor=#d5f0e2;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="312" y="47" width="24" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="antenna-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#bdebd2;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="320" y="54" width="8" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="radio-mount" value="" style="rounded=1;absoluteArcSize=1;arcSize=5;html=0;fillColor=#32583f;strokeColor=#9ad9b6;strokeWidth=1.8;" vertex="1" parent="kart">
+          <mxGeometry x="322" y="214" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="radio-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#a6d9bb;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="328" y="220" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-case" value="" style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#849b92;strokeColor=#143b34;strokeWidth=2.4;" vertex="1" parent="kart">
+          <mxGeometry x="263" y="434" width="79" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="270" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="280" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="290" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="300" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="310" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-fin-5" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#4e6f62;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="320" y="442" width="4" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sprocket" value="" style="ellipse;html=0;fillColor=#52695f;strokeColor=#143b34;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="252" y="464" width="35" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="rear-bumper-guard" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=0;fillColor=#64b995;strokeColor=#143b34;strokeWidth=2;" vertex="1" parent="kart">
+          <mxGeometry x="175" y="534" width="102" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="helmet" value="" style="ellipse;html=0;fillColor=#dcdfd1;strokeColor=#132d29;strokeWidth=1.8;" vertex="1" parent="kart">
+          <mxGeometry x="202" y="271" width="48" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="helmet-visor" value="" style="shape=stencil(jVFbDoMgEDwNn00UTC9g7T2oroUUwQK+bl/IaiqaJv3b2Znd2QdhpRO8B0IzzTsg7EYoFaA68JdROmMDDNyERJEhFAhpgZC7HmqPuZFbyR8KkHHemhdMsvFridQCrPSRZRVhZWssPK0ZdIO451EZo86McaoZ61bjBVFOERJ6R/F74E0U5+tgmzxPqmearrHQH+2U1Dtvdk3Mt63/NT+5p+andrUyDvaJEHzP0kqlDuTxhiGFP2XVBw==);html=0;fillColor=#354943;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="206" y="276" width="40" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="helmet-radio" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#729f88;strokeColor=none;strokeWidth=1;" vertex="1" parent="kart">
+          <mxGeometry x="245" y="297" width="5" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="display-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="display-card" target="display-pin">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="322" />
+              <mxPoint x="390" y="220.5" />
+              <mxPoint x="390" y="304" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-5" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#8a5515;strokeWidth=1.6;exitX=0;exitY=0.7;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="battery" target="24v">
+        <mxCell id="display-pin" value="" style="ellipse;html=0;fillColor=#267f67;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="583" y="299" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="display-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="48" y="173" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="display-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#267f67;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="191" width="5" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="display-heading" value="Steering-wheel display" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="187" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="display-detail-0" value="Kart information in the" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="220" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="display-detail-1" value="driver’s line of sight." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="239" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="battery-card" target="battery-pin">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="47" y="183.5" />
-              <mxPoint x="47" y="465.5" />
+              <mxPoint x="390" y="393.5" />
+              <mxPoint x="390" y="447" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-6" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#8a5515;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.125;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="24v" target="hmi">
+        <mxCell id="battery-pin" value="" style="ellipse;html=0;fillColor=#98703b;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="504" y="442" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="48" y="346" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#98703b;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="364" width="5" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-heading" value="Battery monitoring" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="360" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-detail-0" value="Tracks the condition of" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="393" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-detail-1" value="the traction battery." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="412" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="drive-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="drive-card" target="drive-pin">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="596" y="465.5" />
-              <mxPoint x="596" y="401" />
-              <mxPoint x="676" y="401" />
+              <mxPoint x="390" y="566.5" />
+              <mxPoint x="390" y="615" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-7" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#24695f;strokeWidth=1.6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="gnss_ant" target="hmi">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="drive-pin" value="" style="ellipse;html=0;fillColor=#267f67;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="504" y="610" width="10" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="edge-8" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#5e478d;strokeWidth=1.6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="hmi" target="shared_ant">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="drive-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="48" y="519" width="300" height="95" as="geometry" />
         </mxCell>
-        <mxCell id="edge-9" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#5e478d;strokeWidth=1.6;exitX=0.25;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="shared_ant" target="pits">
+        <mxCell id="drive-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#267f67;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="537" width="5" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="drive-heading" value="Electric drivetrain" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="533" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="drive-detail-0" value="The electric motor drives" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="566" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="drive-detail-1" value="the rear axle." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="585" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="position-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="position-card" target="position-pin">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="728" y="558" />
-              <mxPoint x="754" y="558" />
+              <mxPoint x="850" y="220.5" />
+              <mxPoint x="850" y="185" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-10" style="edgeStyle=segmentEdgeStyle;orthogonalLoop=1;rounded=0;html=0;strokeColor=#5e478d;strokeWidth=1.6;exitX=0.75;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=6;endSize=6;" edge="1" parent="1" source="shared_ant" target="headset">
+        <mxCell id="position-pin" value="" style="ellipse;html=0;fillColor=#267f67;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="725" y="180" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="position-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="892" y="173" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="position-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#267f67;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="909" y="191" width="5" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="position-heading" value="Track positioning" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="923" y="187" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="position-detail-0" value="High-precision satellite" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="220" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="position-detail-1" value="positioning on track." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="239" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="pit-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="pit-card" target="pit-pin">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="840" y="558" />
-              <mxPoint x="1051" y="558" />
+              <mxPoint x="850" y="393.5" />
+              <mxPoint x="850" y="350" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="label-0" value="Traction DC" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#8a5515;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="278.5" y="153" width="83" height="22" as="geometry" />
+        <mxCell id="pit-pin" value="" style="ellipse;html=0;fillColor=#466d98;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="729" y="345" width="10" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="label-1" value="3-phase" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#8a5515;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="587.0" y="153" width="80" height="22" as="geometry" />
+        <mxCell id="pit-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="892" y="346" width="300" height="95" as="geometry" />
         </mxCell>
-        <mxCell id="label-2" value="428 chain" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#425b74;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="895.5" y="153" width="89" height="22" as="geometry" />
+        <mxCell id="pit-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#466d98;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="909" y="364" width="5" height="15" as="geometry" />
         </mxCell>
-        <mxCell id="label-3" value="Pack monitoring" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#8a5515;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="105.5" y="240" width="127" height="22" as="geometry" />
+        <mxCell id="pit-heading" value="Pit connectivity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="923" y="360" width="255" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="label-4" value="CAN bus" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#24695f;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="506.5" y="311" width="83" height="22" as="geometry" />
+        <mxCell id="pit-detail-0" value="Wi-Fi link between the kart" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="393" width="265" height="19" as="geometry" />
         </mxCell>
-        <mxCell id="label-5" value="24 V DC" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#8a5515;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="424.5" y="454.5" width="83" height="22" as="geometry" />
+        <mxCell id="pit-detail-1" value="and the pit network." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="412" width="265" height="19" as="geometry" />
         </mxCell>
-        <mxCell id="label-6" value="GNSS coax" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#24695f;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="934.0" y="311" width="91" height="22" as="geometry" />
+        <mxCell id="voice-leader" style="endArrow=none;startArrow=none;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#6e8f80;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="voice-card" target="voice-pin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="566.5" />
+              <mxPoint x="850" y="429" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="label-7" value="50 Ω RF" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#5e478d;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="746.0" y="393" width="76" height="22" as="geometry" />
+        <mxCell id="voice-pin" value="" style="ellipse;html=0;fillColor=#466d98;strokeColor=#f6f8f6;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="424" width="10" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="label-8" value="2.4 GHz Wi-Fi · 20 MHz" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#5e478d;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="643.0" y="547" width="168" height="22" as="geometry" />
+        <mxCell id="voice-card" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#ffffff;strokeColor=#d5e0d9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="892" y="519" width="300" height="95" as="geometry" />
         </mxCell>
-        <mxCell id="label-9" value="Bluetooth voice" style="rounded=1;arcSize=24;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#5e478d;fillColor=#ffffff;strokeColor=#dce5ed;" vertex="1" parent="1">
-          <mxGeometry x="905.5" y="547" width="125" height="22" as="geometry" />
+        <mxCell id="voice-accent" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=0;fillColor=#466d98;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="909" y="537" width="5" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="voice-heading" value="Driver voice" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#162f2b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="923" y="533" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="voice-detail-0" value="Hands-free communication" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="566" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="voice-detail-1" value="through a driver headset." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="585" width="265" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="layout-note" value="Illustrative layout" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#445f56;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="703" width="1120" height="24" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
