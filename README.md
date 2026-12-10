@@ -1,6 +1,6 @@
 # GreenMobi electric kart
 
-GreenMobi is an electric kart project based on the CRG KT4 chassis. It brings together a VESC-controlled QS165-50H motor, a chain-driven rear axle, battery management, and a steering-wheel headunit. The headunit architecture includes CAN communication with the drivetrain, RTK GNSS, a Wi-Fi link to the pits, and Bluetooth voice for the driver.
+GreenMobi is an electric kart project based on the CRG KT4 chassis. It brings together a VESC-controlled QS165-50H motor, a chain-driven rear axle, battery management, and a steering-wheel headunit. A DC/DC converter derives the headunit’s 24 V supply from the traction battery. The headunit architecture includes CAN communication with the drivetrain, RTK GNSS, a Wi-Fi link to the pits, and Bluetooth voice for the driver.
 
 ![Kart architecture showing traction power, motor and axle, battery management, headunit, GNSS, pit Wi-Fi, and driver voice](docs/kart-architecture.svg)
 
